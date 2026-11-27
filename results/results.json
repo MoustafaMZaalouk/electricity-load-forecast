@@ -1,0 +1,167 @@
+{
+  "dataset": "UCI Individual Household Electric Power Consumption (one household, Dec 2006 to Nov 2010)",
+  "target": "hourly mean Global_active_power (kW)",
+  "n_hours": 34589,
+  "missing_hours": 421,
+  "protocol": "day-ahead forecasting, expanding-window backtest, last 6 blocks of 28 days; all features use lags of at least 24 hours; one fixed LightGBM configuration, not tuned on test folds",
+  "folds": [
+    {
+      "test_start": "2010-06-12",
+      "test_end": "2010-07-10",
+      "n_test_hours": 672,
+      "n_train_hours": 30344,
+      "seasonal_naive_24": {
+        "mae": 0.5065,
+        "rmse": 0.6905
+      },
+      "seasonal_naive_168": {
+        "mae": 0.5286,
+        "rmse": 0.7207
+      },
+      "mean_same_hour_last_4_weeks": {
+        "mae": 0.4516,
+        "rmse": 0.6193
+      },
+      "lightgbm_lags": {
+        "mae": 0.3918,
+        "rmse": 0.5198
+      }
+    },
+    {
+      "test_start": "2010-07-10",
+      "test_end": "2010-08-07",
+      "n_test_hours": 672,
+      "n_train_hours": 31016,
+      "seasonal_naive_24": {
+        "mae": 0.3223,
+        "rmse": 0.5252
+      },
+      "seasonal_naive_168": {
+        "mae": 0.4468,
+        "rmse": 0.6443
+      },
+      "mean_same_hour_last_4_weeks": {
+        "mae": 0.4304,
+        "rmse": 0.5444
+      },
+      "lightgbm_lags": {
+        "mae": 0.3354,
+        "rmse": 0.4516
+      }
+    },
+    {
+      "test_start": "2010-08-07",
+      "test_end": "2010-09-04",
+      "n_test_hours": 410,
+      "n_train_hours": 31688,
+      "seasonal_naive_24": {
+        "mae": 0.2674,
+        "rmse": 0.4694
+      },
+      "seasonal_naive_168": {
+        "mae": 0.3982,
+        "rmse": 0.6323
+      },
+      "mean_same_hour_last_4_weeks": {
+        "mae": 0.4287,
+        "rmse": 0.589
+      },
+      "lightgbm_lags": {
+        "mae": 0.2829,
+        "rmse": 0.421
+      }
+    },
+    {
+      "test_start": "2010-09-04",
+      "test_end": "2010-10-02",
+      "n_test_hours": 561,
+      "n_train_hours": 32241,
+      "seasonal_naive_24": {
+        "mae": 0.5014,
+        "rmse": 0.6958
+      },
+      "seasonal_naive_168": {
+        "mae": 0.5052,
+        "rmse": 0.7023
+      },
+      "mean_same_hour_last_4_weeks": {
+        "mae": 0.4507,
+        "rmse": 0.6107
+      },
+      "lightgbm_lags": {
+        "mae": 0.4021,
+        "rmse": 0.5436
+      }
+    },
+    {
+      "test_start": "2010-10-02",
+      "test_end": "2010-10-30",
+      "n_test_hours": 585,
+      "n_train_hours": 32826,
+      "seasonal_naive_24": {
+        "mae": 0.6193,
+        "rmse": 0.8933
+      },
+      "seasonal_naive_168": {
+        "mae": 0.6501,
+        "rmse": 0.9415
+      },
+      "mean_same_hour_last_4_weeks": {
+        "mae": 0.5299,
+        "rmse": 0.7414
+      },
+      "lightgbm_lags": {
+        "mae": 0.4884,
+        "rmse": 0.6819
+      }
+    },
+    {
+      "test_start": "2010-10-30",
+      "test_end": "2010-11-27",
+      "n_test_hours": 670,
+      "n_train_hours": 33498,
+      "seasonal_naive_24": {
+        "mae": 0.6176,
+        "rmse": 0.9239
+      },
+      "seasonal_naive_168": {
+        "mae": 0.7081,
+        "rmse": 0.9983
+      },
+      "mean_same_hour_last_4_weeks": {
+        "mae": 0.5521,
+        "rmse": 0.7542
+      },
+      "lightgbm_lags": {
+        "mae": 0.5082,
+        "rmse": 0.6991
+      }
+    }
+  ],
+  "summary": {
+    "seasonal_naive_24": {
+      "mae_mean": 0.4724,
+      "mae_std_over_folds": 0.1478,
+      "rmse_mean": 0.6997,
+      "folds_where_beats_seasonal_naive_168_mae": 6
+    },
+    "seasonal_naive_168": {
+      "mae_mean": 0.5395,
+      "mae_std_over_folds": 0.1188,
+      "rmse_mean": 0.7732,
+      "folds_where_beats_seasonal_naive_168_mae": 0
+    },
+    "mean_same_hour_last_4_weeks": {
+      "mae_mean": 0.4739,
+      "mae_std_over_folds": 0.0533,
+      "rmse_mean": 0.6432,
+      "folds_where_beats_seasonal_naive_168_mae": 5
+    },
+    "lightgbm_lags": {
+      "mae_mean": 0.4015,
+      "mae_std_over_folds": 0.0866,
+      "rmse_mean": 0.5528,
+      "folds_where_beats_seasonal_naive_168_mae": 6
+    }
+  }
+}
